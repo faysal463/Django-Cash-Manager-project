@@ -1,0 +1,32 @@
+{% extends 'master/base.html' %}
+{% block content %}
+  <h1>Cash list</h1>
+  <a href="{% url 'addExpense_page' %}" class="btn btn-primary">Add Expense</a>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">SL</th>
+        
+        <th scope="col">Description</th>
+        <th scope="col">Amount</th>
+         <th scope="col">Date</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+       {% for data in expense_data %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>{{ data.description }}</td>
+          <td>{{ data.amount }}</td>
+          <td>{{ data.datetime }}</td>
+          <td>
+            <a href="{% url "UpdateExpense_page" data.id %}" class="badge bg-primary">Edit</a>
+             <a href="{% url "delete_expense" data.id %}" class="badge bg-danger">Delete</a>
+          </td>
+        </tr>
+      {% endfor %} 
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,276 @@
+{% extends "master/base.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Dashboard Title -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5 text-dark">
+            Financial Dashboard
+        </h1>
+        <p class="text-muted">
+            Manage your income, expenses and track your balance easily
+        </p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-5">
+
+        <!-- Total Income -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-lg rounded-4 h-100 bg-success bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-light">Total Income</h6>
+                            <h2 class="fw-bold">৳ {{ total_income }}</h2>
+                        </div>
+
+                        <div class="fs-1">
+                            💰
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Expense -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-lg rounded-4 h-100 bg-danger bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-light">Total Expense</h6>
+                            <h2 class="fw-bold">৳ {{ total_expense }}</h2>
+                        </div>
+
+                        <div class="fs-1">
+                            💸
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Balance -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-lg rounded-4 h-100 bg-primary bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-light">Current Balance</h6>
+                            <h2 class="fw-bold">৳ {{ current_balance }}</h2>
+                        </div>
+
+                        <div class="fs-1">
+                            🏦
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Cash Information -->
+    <div class="card border-0 shadow-lg rounded-4 mb-5">
+        
+        <div class="card-header bg-success text-white rounded-top-4 py-3">
+            <h3 class="mb-0 fw-semibold">
+                Income Information
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>SL</th>
+                            <th>Source</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for data in cash_data %}
+                        <tr>
+                            <th>{{ forloop.counter }}</th>
+                            <td>
+                                <span class="fw-semibold">
+                                    {{ data.source }}
+                                </span>
+                            </td>
+
+                            <td>{{ data.datetime }}</td>
+
+                            <td>
+                                <span class="badge bg-success fs-6 px-3 py-2">
+                                    ৳ {{ data.amount }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Expense Information -->
+    <div class="card border-0 shadow-lg rounded-4">
+
+        <div class="card-header bg-danger text-white rounded-top-4 py-3">
+            <h3 class="mb-0 fw-semibold">
+                Expense Information
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>SL</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for data in expense_data %}
+                        <tr>
+                            <th>{{ forloop.counter }}</th>
+
+                            <td>
+                                <span class="fw-semibold">
+                                    {{ data.description }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-danger fs-6 px-3 py-2">
+                                    ৳ {{ data.amount }}
+                                </span>
+                            </td>
+
+                            <td>{{ data.datetime }}</td>
+
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "master/base.html" %}
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="container">
+    <h3>Total income= {{total_income}}</h3>
+</div>
+
+<div class="container">
+    <h3>Total Expense= {{total_expense}}</h3>
+</div>
+
+<div class="container">
+    <h3>Current Balance= {{current_balance}}</h3>
+</div>
+<div class="container"></div>
+<div class="container">
+  <h2>Cash Information</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">SL</th>
+        <th scope="col">Source</th>
+        <th scope="col">Date</th>
+        <th scope="col">Amount</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+       {% for data in cash_data %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>{{ data.source }}</td>
+          <td>{{ data.datetime }}</td>
+          <td>{{ data.amount }}</td>
+         
+        </tr>
+      {% endfor %} 
+    </tbody>
+  </table>
+
+</div>
+
+
+<div class="container">
+  <h2>Expense Information</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">SL</th>
+        
+        <th scope="col">Description</th>
+        <th scope="col">Amount</th>
+         <th scope="col">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+       {% for data in expense_data %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>{{ data.description }}</td>
+          <td>{{ data.amount }}</td>
+          <td>{{ data.datetime }}</td>
+          
+        </tr>
+      {% endfor %} 
+    </tbody>
+  </table>
+
+
+</div>
+{% endblock content %} {% endcomment %}
